@@ -1,0 +1,73 @@
+name: iOS Build (unsigned IPA)
+
+# Runs on every push to main, or manually: GitHub repo -> Actions tab ->
+# this workflow -> Run workflow.
+# No secrets needed. The IPA is UNSIGNED on purpose: sign/install it from
+# Windows with AltStore / SideStore / Sideloadly using a free Apple ID.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build PaisevaMilk (simulator check + unsigned device IPA)
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      # The app icon PNG is stored base64-encoded so the project can be
+      # uploaded as text files; decode it back before building.
+      - name: Restore app icon
+        run: |
+          ICON_DIR="PaisevaMilk/Assets.xcassets/AppIcon.appiconset"
+          if [ ! -f "$ICON_DIR/AppIcon1024.png" ]; then
+            base64 --decode "$ICON_DIR/AppIcon1024.png.base64" > "$ICON_DIR/AppIcon1024.png"
+          fi
+          ls -lh "$ICON_DIR/AppIcon1024.png"
+
+      - name: Simulator build (compile check)
+        run: |
+          xcodebuild \
+            -project PaisevaMilk.xcodeproj \
+            -scheme PaisevaMilk \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Device build (unsigned)
+        run: |
+          xcodebuild \
+            -project PaisevaMilk.xcodeproj \
+            -scheme PaisevaMilk \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            build
+
+      - name: Package unsigned IPA
+        run: |
+          APP_PATH="build/Build/Products/Release-iphoneos/PaisevaMilk.app"
+          test -d "$APP_PATH"
+          rm -rf Payload PaisevaMilk-unsigned.ipa
+          mkdir Payload
+          cp -R "$APP_PATH" Payload/
+          zip -r PaisevaMilk-unsigned.ipa Payload
+          ls -lh PaisevaMilk-unsigned.ipa
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PaisevaMilk-unsigned-ipa
+          path: PaisevaMilk-unsigned.ipa
+          if-no-files-found: error
