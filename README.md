@@ -10,6 +10,10 @@ bundle id `com.pradeeptarpe.paisevamilk`, version 1.0.
 > GitHub Actions margane hoil; tithe compile error aala tar to fix
 > karava lagel. Mac nasla tari chalel — khali don no-Mac marg ahet.
 
+> Note: GitHub macOS runner kadhi kadhi capacity mule job ghet nahi
+> ("job was not acquired by Runner"). Asha veli Actions tab madhun
+> **Re-run jobs** kara, kinva navin commit push kara — build parat suru hoil.
+
 ---
 
 ## Marg A (Free, Mac nako): GitHub Actions build + Windows varun install
