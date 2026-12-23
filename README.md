@@ -13,7 +13,7 @@ bundle id `com.pradeeptarpe.paisevamilk`, version 1.0.
 > Note: GitHub macOS runner kadhi kadhi capacity mule job ghet nahi
 > ("job was not acquired by Runner"). Asha veli Actions tab madhun
 > **Re-run jobs** kara, kinva navin commit push kara — build parat suru hoil.
-> Build run #4, #5, #6 ani #7 (23-12-2026) yach capacity karanamule
+> Build run #4, #5, #6, #7 ani #8 (23-12-2026) yach capacity karanamule
 > fail zale; code compile paryant pohochlach nahi, mhanun ha navin
 > commit build parat suru karnyasathi ahe.
 
