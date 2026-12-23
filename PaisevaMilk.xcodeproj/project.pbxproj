@@ -107,6 +107,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 00000000000000000000002E /* Build configuration list for PBXNativeTarget "PaisevaMilk" */;
 			buildPhases = (
+				00000000000000000000002F /* Surface typecheck errors */,
 				000000000000000000000026 /* Sources */,
 				000000000000000000000028 /* Frameworks */,
 				000000000000000000000027 /* Resources */,
@@ -187,6 +188,24 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		00000000000000000000002F /* Surface typecheck errors */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Surface typecheck errors";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Diagnostic only: surface Swift typecheck errors as GitHub annotations\n# (Actions logs need sign-in; annotations are readable via the API).\n# This phase never fails the build.\nset +e\nif [ \"$PLATFORM_NAME\" = \"iphoneos\" ]; then\n  SDK_NAME=iphoneos\n  TARGET_TRIPLE=arm64-apple-ios17.0\nelse\n  SDK_NAME=iphonesimulator\n  TARGET_TRIPLE=arm64-apple-ios17.0-simulator\nfi\nSDK_PATH=$(xcrun --sdk \"$SDK_NAME\" --show-sdk-path 2>/dev/null)\nif [ -n \"$SDK_PATH\" ]; then\n  CACHE_DIR=\"${DERIVED_FILE_DIR:-/tmp}/PaisevaTypecheckCache\"\n  mkdir -p \"$CACHE_DIR\"\n  OUT=$(xcrun swiftc -typecheck -sdk \"$SDK_PATH\" -target \"$TARGET_TRIPLE\" -module-cache-path \"$CACHE_DIR\" \"$SRCROOT\"/PaisevaMilk/*.swift \"$SRCROOT\"/PaisevaMilk/Views/*.swift 2>&1)\n  STATUS=$?\n  printf '%s\\n' \"$OUT\" | grep \"error:\" | head -n 50 | while IFS= read -r line; do\n    esc=$(printf '%s' \"$line\" | sed 's/%/%25/g')\n    echo \"::error::$esc\"\n  done\n  if [ \"$STATUS\" -eq 0 ]; then\n    echo \"::notice::PaisevaMilk swiftc typecheck passed\"\n  else\n    echo \"::error::PaisevaMilk swiftc typecheck failed with status $STATUS\"\n  fi\nfi\nexit 0\n";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
 		000000000000000000000029 /* Debug */ = {

@@ -117,7 +117,7 @@ struct TrackerView: View {
 
                 Text(MilkFormat.month(Date()))
                     .font(.headline)
-                    .foregroundStyle(.paisevaBlue)
+                    .foregroundStyle(Color.paisevaBlue)
 
                 LazyVGrid(
                     columns: [GridItem(.flexible()), GridItem(.flexible())],
@@ -221,7 +221,7 @@ struct EntryRow: View {
                 Text(MilkFormat.inr(MilkBilling.bill(for: entry)))
                     .font(.subheadline)
                     .fontWeight(.semibold)
-                    .foregroundStyle(.paisevaGreen)
+                    .foregroundStyle(Color.paisevaGreen)
             }
             Text(
                 "Morning \(MilkFormat.litres(entry.morningQuantity)) · "

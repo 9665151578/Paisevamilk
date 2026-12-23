@@ -38,7 +38,7 @@ struct PaymentsView: View {
                         Spacer()
                         Text(MilkFormat.inr(outstanding))
                             .fontWeight(.bold)
-                            .foregroundStyle(outstanding > 0 ? .red : .paisevaGreen)
+                            .foregroundStyle(outstanding > 0 ? Color.red : Color.paisevaGreen)
                     }
                     HStack {
                         Text("Ekun payment")
@@ -88,7 +88,7 @@ struct PaymentsView: View {
                                     Spacer()
                                     Text(MilkFormat.inr(payment.amount))
                                         .fontWeight(.semibold)
-                                        .foregroundStyle(.paisevaGreen)
+                                        .foregroundStyle(Color.paisevaGreen)
                                 }
                                 Text(payment.note.isEmpty ? payment.mode : "\(payment.mode) · \(payment.note)")
                                     .font(.caption)

@@ -91,7 +91,7 @@ struct HistoryView: View {
                     Spacer()
                     Text(MilkFormat.inr(totals.amount))
                         .fontWeight(.semibold)
-                        .foregroundStyle(.paisevaGreen)
+                        .foregroundStyle(Color.paisevaGreen)
                 }
             }
 

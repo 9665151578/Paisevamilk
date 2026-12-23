@@ -135,7 +135,7 @@ struct SuppliersView: View {
                         .padding(.horizontal, 8)
                         .padding(.vertical, 3)
                         .background(Color.paisevaBlue.opacity(0.15))
-                        .foregroundStyle(.paisevaBlue)
+                        .foregroundStyle(Color.paisevaBlue)
                         .clipShape(Capsule())
                 }
                 if !supplier.isActive {
